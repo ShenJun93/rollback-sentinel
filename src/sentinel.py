@@ -164,8 +164,9 @@ def scrub_incident(text: str) -> str:
 class GroqModel:
     """Optional live provider. Fixed endpoint, no secrets in trace, no paid fallback."""
     label = 'groq-live'
-    def __init__(self, transport=None):
+    def __init__(self, transport=None, *, request_trace=None):
         self.transport = transport
+        self.request_trace = request_trace
         self.label = 'groq-mocked-transport' if transport is not None else 'groq-live'
     async def decide(self, observation, untrusted):
         import httpx
@@ -193,8 +194,11 @@ class GroqModel:
         if model.startswith('openai/gpt-oss-'):
             body.update(reasoning_effort='low', include_reasoning=False)
         async with httpx.AsyncClient(timeout=15, follow_redirects=False, trust_env=False, transport=self.transport) as client:
-            r = await client.post('https://api.groq.com/openai/v1/chat/completions',
-                                  headers={'Authorization':f'Bearer {key}'}, json=body)
+            request = client.build_request('POST', 'https://api.groq.com/openai/v1/chat/completions',
+                                           headers={'Authorization':f'Bearer {key}'}, json=body)
+            if self.request_trace is not None:
+                request.extensions['trace'] = self.request_trace
+            r = await client.send(request)
             r.raise_for_status()
             raw = r.json()['choices'][0]['message']['content']
             if not isinstance(raw, str) or len(raw) > 1024:
