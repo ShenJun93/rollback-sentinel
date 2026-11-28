@@ -1,0 +1,15 @@
+{
+  "scope": "fresh owned-process execution of recorded decisions; no provider call",
+  "case": "three-faults",
+  "source_sha256": "af2b220671707474d0af4ead3e1ca4da76e63e8a4ed16ea43eca43ad6fbf5d97",
+  "source_run_id": "4e22c2feb65d4a5aa819b21d8fd89ddf",
+  "replay_run_id": "9f842bebe4a54ec9bb2a67e003d6ee49",
+  "replayed_decisions": 3,
+  "same_actions_and_terminal": true,
+  "oracle": {
+    "healthy": true,
+    "preserved": true,
+    "revision": 6
+  },
+  "pass": true
+}

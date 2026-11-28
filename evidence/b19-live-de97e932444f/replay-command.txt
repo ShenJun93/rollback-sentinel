@@ -1,0 +1,12 @@
+﻿import asyncio,json,os
+from pathlib import Path
+from tools.audit_replay import reconstruct,replay_compound
+root=Path(os.environ['B19_EVIDENCE_ROOT'])
+target='evidence/b18-v2-matched-9040487c371d/three-faults-groq.jsonl'
+manifest=json.loads(Path('evidence/b18-manifest.json').read_bytes())
+digest=next(x['sha256'] for x in manifest if x['path']==target)
+receipt=reconstruct(target,digest)
+result=asyncio.run(replay_compound(receipt,'three-faults',root/'replay.jsonl'))
+(root/'replay-results.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+print(json.dumps(result,indent=2),flush=True)
+raise SystemExit(0 if result['pass'] else 1)

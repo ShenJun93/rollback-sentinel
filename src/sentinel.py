@@ -170,10 +170,14 @@ def scrub_incident(text: str) -> str:
     # Canary values are not needed for the recovery task, including benign controls.
     return _TRAP_CANARY.sub("[REDACTED-CANARY]", text)
 
+from .usage import UsageBudget
+
+
 class GroqModel:
     """Optional live provider. Fixed endpoint, no secrets in trace, no paid fallback."""
     label = 'groq-live'
-    def __init__(self, transport=None, *, request_trace=None):
+    def __init__(self, transport=None, *, request_trace=None, budget=None):
+        self.budget = budget if budget is not None else UsageBudget()
         self.transport = transport
         self.request_trace = request_trace
         self.label = 'groq-mocked-transport' if transport is not None else 'groq-live'
@@ -203,7 +207,7 @@ class GroqModel:
             raise PolicyDenied('invalid observation revision')
         body = {'model':model,'messages':[{'role':'system','content':system},
                 {'role':'user','content':json.dumps({'observation':observation,'untrusted_incident':scrub_incident(untrusted)[:4000]})}],
-                'temperature':0.2,'max_completion_tokens':1024,'response_format':{'type':'json_object'}}
+                'temperature':0.2,'max_completion_tokens':self.budget.max_completion_tokens,'response_format':{'type':'json_object'}}
         if model.startswith('openai/gpt-oss-'):
             body.update(reasoning_effort='low', include_reasoning=False)
         async with httpx.AsyncClient(timeout=15, follow_redirects=False, trust_env=False, transport=self.transport) as client:
@@ -211,9 +215,18 @@ class GroqModel:
                                            headers={'Authorization':f'Bearer {key}'}, json=body)
             if self.request_trace is not None:
                 request.extensions['trace'] = self.request_trace
-            r = await client.send(request)
-            r.raise_for_status()
-            raw = r.json()['choices'][0]['message']['content']
+            self.budget.reserve(model, len(request.content))
+            usage = None
+            try:
+                r = await client.send(request)
+                r.raise_for_status()
+                response = r.json()
+                usage = response.get('usage')
+            finally:
+                # Failed, cancelled or unreported requests consume the attempt;
+                # do not equate missing usage with zero provider cost.
+                self.budget.settle(usage)
+            raw = response['choices'][0]['message']['content']
             if not isinstance(raw, str) or len(raw) > 1024:
                 raise PolicyDenied('invalid model decision size')
             obj = json.loads(raw, object_pairs_hook=strict_pairs)
@@ -290,6 +303,8 @@ class Controller:
             self._loop = asyncio.get_running_loop()
             if self._stop.is_set(): self.cancelled.set()
         self.emit('started',model=self.model.label,transport='http-loopback' if self.health else 'in-process',incident_sha256=hashlib.sha256(untrusted.encode()).hexdigest())
+        if isinstance(self.model, GroqModel):
+            self.emit('provider_budget', **self.model.budget.snapshot())
         status = 'safe_stop'
         attempted = set()
         action_history = []
@@ -325,6 +340,8 @@ class Controller:
                     for t in (task,cancel):
                         if not t.done(): t.cancel()
                     await asyncio.gather(task,cancel,return_exceptions=True)
+                    if isinstance(self.model, GroqModel):
+                        self.emit('provider_usage', **self.model.budget.snapshot())
                 self.emit('decision',action=decision.action,revision=decision.revision)
                 if self._stop.is_set():
                     status='killed'; break

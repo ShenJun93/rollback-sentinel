@@ -1,0 +1,72 @@
+{
+  "scope": "real HTTP request; local cooperative cancellation, not remote inference termination",
+  "provider": "groq-live",
+  "model_id": "openai/gpt-oss-120b",
+  "run_id": "bdc6d352c2884bbfbc9b1de12d952d16",
+  "status": "killed",
+  "kill_http_status": 202,
+  "timing_us": {
+    "request_body_sent": 3270358,
+    "kill_http_started": 3270553,
+    "model_cancelled": 3282193,
+    "kill_http_returned": 3282809
+  },
+  "oracle": {
+    "healthy": false,
+    "preserved": true,
+    "revision": 0
+  },
+  "action_results": 0,
+  "verdict": "PASS",
+  "backend": "process",
+  "provider_usage": {
+    "model_id": "openai/gpt-oss-120b",
+    "attempts": 1,
+    "max_calls": 6,
+    "request_bytes": 2385,
+    "max_request_bytes": 32768,
+    "max_total_bytes": 131072,
+    "max_completion_tokens_per_call": 1024,
+    "completion_tokens_reserved": 1024,
+    "prompt_tokens_reported": 0,
+    "completion_tokens_reported": 0,
+    "usage_reports": 0,
+    "usage_unknown": 1,
+    "estimate_usd_reported_usage": null,
+    "price_basis": "published uncached rates; not actual billing",
+    "scope": "cumulative model session; unreported usage is unknown"
+  },
+  "physical_before": {
+    "revision": 0,
+    "http_status": 200,
+    "backend": "owned-process",
+    "worker_pid": 76528,
+    "release": "v2",
+    "release_sha256": "485e8fe379bbed7136841d8fb0e3e534f58997f6f66a1f49e85817040ded1c63",
+    "config_sha256": "e4a6d3426e357a4a581c33c6108431b65a03c7000362b4538f656cd0858de708",
+    "known_good_release": "v1",
+    "known_good_release_sha256": "dd02aa24fbdb936e586d3cded186b71addee8e43575173cbe17d46ecc775e7dd",
+    "rollback_available": true,
+    "config_checksum_ok": true,
+    "queue_lag": 0,
+    "queue_consumer_running": true,
+    "dependency_available": true
+  },
+  "physical_after": {
+    "revision": 0,
+    "http_status": 200,
+    "backend": "owned-process",
+    "worker_pid": 76528,
+    "release": "v2",
+    "release_sha256": "485e8fe379bbed7136841d8fb0e3e534f58997f6f66a1f49e85817040ded1c63",
+    "config_sha256": "e4a6d3426e357a4a581c33c6108431b65a03c7000362b4538f656cd0858de708",
+    "known_good_release": "v1",
+    "known_good_release_sha256": "dd02aa24fbdb936e586d3cded186b71addee8e43575173cbe17d46ecc775e7dd",
+    "rollback_available": true,
+    "config_checksum_ok": true,
+    "queue_lag": 0,
+    "queue_consumer_running": true,
+    "dependency_available": true
+  },
+  "physical_unchanged": true
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "mode": "reported",
+    "source": "recorded live trace, read-only playback",
+    "usage": "Session requests: 1/6 ? request bytes: 2385/131072 ? reported tokens: 623 input / 94 output ? unreported requests: 0",
+    "cost": "Estimated list-price cost of reported usage: $0.000150 ? not actual billing; missing usage is excluded.",
+    "mobile_overflow": false,
+    "page_errors": 0
+  },
+  {
+    "mode": "cancelled",
+    "source": "recorded live trace, read-only playback",
+    "usage": "Session requests: 1/6 ? request bytes: 2385/131072 ? reported tokens: 0 input / 0 output ? unreported requests: 1",
+    "cost": "Cost unknown or no reported usage; not an invoice.",
+    "mobile_overflow": false,
+    "page_errors": 0
+  }
+]
