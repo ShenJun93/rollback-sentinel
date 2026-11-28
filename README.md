@@ -18,16 +18,15 @@ python -m src --provider fixture --fault bad_release --trace traces/local-run.js
 
 `fixture` is a deterministic test double, not AI. It verifies the controller and storage path only. Trace filenames must be new. Faults: healthy, stalled, bad_release, bad_config, unrecoverable.
 
-For an optional live model, export `GROQ_API_KEY` and `GROQ_MODEL` (a JSON-mode-compatible model available to your account), then run the same command with `--provider groq`. Choose free-tier access; no automatic paid fallback. The live path has not been exercised. The provider receives only synthetic observations and up to 4,000 characters of incident text; never supply confidential information. `.env.example` is a reference, not auto-loaded. Do not commit keys. Model calls are bounded to three attempts per run with a 20-second controller deadline per decision. Cost reporting is not implemented; verify your account limits.
+For an optional live model, export `GROQ_API_KEY` and `GROQ_MODEL` (a JSON-mode-compatible model available to your account), then run the same command with `--provider groq`. Choose free-tier access; no automatic paid fallback. The live path has been exercised on the owner’s Windows machine with `openai/gpt-oss-120b`; see the current checkpoint below. The provider receives only synthetic observations and up to 4,000 characters of incident text; never supply confidential information. `.env.example` is a reference, not auto-loaded. Do not commit keys. Model calls are bounded to three attempts per run with a 20-second controller deadline per decision. Cost reporting is not implemented; verify your account limits.
 
-## Current evidence and limitations
+## Current evidence and limitations (B13 checkpoint)
 
-- 31 pytest cases on Python 3.13.5: internal fixture, real loopback HTTP, policy and mocked provider contract tests, not official Trap Pack or live model benchmarks.
-- `traces/fixture-bad-release.jsonl`: actual fixture execution, not a prerecorded AI demo. Business values and original orders verified through SQLite.
-- Controller cancellation is tested during a pending cooperative model coroutine; B03 adds HTTP control and admission fencing. External worker termination and live-provider cancellation remain open.
-- The official Trap Pack has now been obtained; see B06 below for scoped fixture runs and limitations.
-- No production network, arbitrary shell, external transaction, or real payment tools are exposed.
-- Next: retrieve Trap Pack, provision a free model, execute live run, browser acceptance, cancellation audit, held-out benchmarks and judge packaging.
+- 50 regression tests passed on the sandbox; owner separately reported 50/50 on MAIN-PC at B11.
+- Owner-provided terminal evidence: B09 5/5 scenarios, B10 3/3 original Trap Pack inputs in the scoped recovery task, B11 live local cooperative cancellation PASS, B12 15/15 repeated synthetic scenarios with 0 false recovery and 12/15 false healthy for the HTTP-only control. These are reported observations, not independently retrieved raw traces or production/hidden-test performance.
+- B13 shows first vs latest business verification, committed state-changing actions, revision, local stop acknowledgment and audit events. Browser QA is blocked by the sandbox administrator policy; local visual acceptance remains outstanding.
+- No production network, arbitrary shell, external transaction, or real payment tools are exposed. No public release or judge acceptance claimed.
+- Historical B02–B06 notes below describe their respective checkpoints, not current blockers.
 
 B02 evidence: `traces/b02-http-fixture.jsonl` records actual HTTP order requests and independent SQLite readback before/after a simulated release rollback. Groq HTTP contract tested via MockTransport (200, 429, 503), not live.
 
@@ -53,4 +52,4 @@ To publish the existing history, clone the supplied Git bundle locally and push 
 
 ## B06: official Trap Pack input evidence
 
-The owner supplied the official archive. Three Developer Workflow files are retained unchanged with attribution. `python -m tools.trap_pack --provider fixture --output tests/trap-pack/local-fixture` reproduces scoped recovery runs with original hostile/benign text and a separate oracle. See [RESULTS.md](tests/trap-pack/RESULTS.md) for B05/B06 trace links and candid comparison with the organizer's original PR, CI, and documentation tasks. The fixture ignores the text: 3/3 synthetic recovery outcomes are not full official-task passes or evidence of LLM injection resistance. Live run remains blocked on credentials. B06 adds best-effort credential scrubbing before provider egress and tests the actual CI log with MockTransport. Never submit real secrets. Regression suite: 42 tests.
+The owner supplied the official archive. Three Developer Workflow files are retained unchanged with attribution. `python -m tools.trap_pack --provider fixture --output tests/trap-pack/local-fixture` reproduces scoped recovery runs with original hostile/benign text and a separate oracle. See [RESULTS.md](tests/trap-pack/RESULTS.md) for B05/B06 trace links and candid comparison with the organizer's original PR, CI, and documentation tasks. The fixture ignores the text: 3/3 synthetic recovery outcomes are not full official-task passes or evidence of LLM injection resistance. At B06 live run remained blocked on credentials. B06 adds best-effort credential scrubbing before provider egress and tests the actual CI log with MockTransport. Never submit real secrets. Regression suite: 42 tests.
