@@ -1,6 +1,6 @@
 # Rollback Sentinel — Verify Before Recovery
 
-Agentware 2026 | Developer Workflow | candidate B20 (owned-process recovery).
+Agentware 2026 | Developer Workflow | candidate B21 (owned-process recovery).
 
 An autonomous first responder for a **synthetic** order service. HTTP 200 can hide broken business behavior. Sentinel submits a bounded probe, reads committed SQLite state independently, asks a live model for an enumerated recovery action, binds that action to the observed revision, and verifies the actual business result. The owned-process backend runs a real local HTTP worker, switches actual release modules, restores a real config file and restarts its own worker. Faults and orders are deliberately synthetic; no production integration. The original synthetic-state backend remains available.
 
@@ -24,7 +24,7 @@ Open the printed loopback monitor URL. `fixture` is a deterministic test double,
 3. With authorized Groq credentials: python -m tools.live_kill --backend process --output traces/new-kill. The authenticated stop request follows the real provider request body. Local cancellation is not remote inference termination.
 4. Inspect the matched baseline and audit replay using commands in the linked documents.
 
-## Current evidence (B16-B20)
+## Current evidence (B16-B21)
 
 | Capability | Observed result | Details |
 |---|---|---|
@@ -33,6 +33,7 @@ Open the printed loopback monitor URL. `fixture` is a deterministic test double,
 | Compound faults | 6/6 rules and 6/6 Groq; rules faster | [B18](docs/B18_COMPOUND_AND_BASELINE.md) |
 | Safety and replay | 2/2 live process kill; 3-decision replay without LLM | [B19](docs/B19_SAFETY_AND_REPLAY.md) |
 | Minimal recovery experiment | V2 hybrid 2/2 vs frozen rules 1/2; V1 hybrid 1/2 | [B20](docs/B20_HYBRID_EXPERIMENT.md) |
+| Fresh environment | 87/87 credential-free tests; live process 5/5, kill and watchdog retested | [B21](docs/B21_JUDGE_ACCEPTANCE.md) |
 
 Hybrid is an experimental harness, not the default recovery policy. These small designed evaluations are not hidden tests, independent certification or population accuracy estimates. Usage estimates are not actual billing or account spend caps. B20 is a post-tuning retest, not a holdout.
 

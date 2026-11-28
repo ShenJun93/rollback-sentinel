@@ -1,0 +1,92 @@
+[
+  {
+    "path": "evidence/b21-acceptance/acceptance.json",
+    "sha256": "b963f898ca7d3e56c748d4f8315d54d88d91b1fb2e0a5807d92b23180e69f7a4",
+    "bytes": 1009
+  },
+  {
+    "path": "evidence/b21-acceptance/fixture-cli.jsonl",
+    "sha256": "1b84bcc665acb247545f86c1447fa4ebb0498deb59ac716a604f1371ed1f4d8f",
+    "bytes": 3085
+  },
+  {
+    "path": "evidence/b21-acceptance/fixture-watch/incident-01.jsonl",
+    "sha256": "f29f4961c3fe646682831974b79242713bbc376237b026963be4810f7c077522",
+    "bytes": 3086
+  },
+  {
+    "path": "evidence/b21-acceptance/fixture-watch/incident-02.jsonl",
+    "sha256": "58a136e186404e91072a9f89678aab9ca841bebc9d6d2791cca717f9762ece8f",
+    "bytes": 3084
+  },
+  {
+    "path": "evidence/b21-acceptance/fixture-watch/results.json",
+    "sha256": "e187a34ee7edc6b77e6140c928802aa4572375eff72a1b164ec31bd36781973d",
+    "bytes": 3786
+  },
+  {
+    "path": "evidence/b21-acceptance/fixture-watch/watchdog.jsonl",
+    "sha256": "b4b430dfd9ed41a227f24fcbdab159f5e2bac05ad38e3261bfe69126a7409abf",
+    "bytes": 3586
+  },
+  {
+    "path": "evidence/b21-acceptance/live/kill/results.json",
+    "sha256": "5b24988b231b0b39051789d21c93af0b926cf776487cc2e002083b54d41dd299",
+    "bytes": 2471
+  },
+  {
+    "path": "evidence/b21-acceptance/live/kill/trace.jsonl",
+    "sha256": "b19be96915bb107bba97a79c065add274dfe6607f9d372cab0732458055b0ed6",
+    "bytes": 3229
+  },
+  {
+    "path": "evidence/b21-acceptance/live/process/bad_config.jsonl",
+    "sha256": "b2bf0a8e877d65d8ebd48d81ac66fc845bf1bbbbe76cdf93ff6d8c1049944897",
+    "bytes": 4263
+  },
+  {
+    "path": "evidence/b21-acceptance/live/process/bad_release.jsonl",
+    "sha256": "852639171ad0d5ca0d2f37e7c172a433589d2f013c48eb29ef94854d0a0b1516",
+    "bytes": 4265
+  },
+  {
+    "path": "evidence/b21-acceptance/live/process/healthy.jsonl",
+    "sha256": "31654cded657306d4617af19f4ad9cf9423668564e43026ce25f72eb3c58762f",
+    "bytes": 1307
+  },
+  {
+    "path": "evidence/b21-acceptance/live/process/results.json",
+    "sha256": "b9eb4e4cab6213fcd68b09e01fc7f15549cb8914cadd00129bbeedd4c9580c20",
+    "bytes": 12252
+  },
+  {
+    "path": "evidence/b21-acceptance/live/process/stalled.jsonl",
+    "sha256": "b4b4483d510fb9ef21525f7bc5c8ff63f09858da4984bb91b35697db07e02935",
+    "bytes": 4178
+  },
+  {
+    "path": "evidence/b21-acceptance/live/process/unrecoverable.jsonl",
+    "sha256": "9bcb9f78174d5056160ac7e013e7fa7414d8f38ef13c4dfdbef2bfe04435d9f4",
+    "bytes": 3114
+  },
+  {
+    "path": "evidence/b21-acceptance/live/watchdog/incident-01.jsonl",
+    "sha256": "8317ec4246808d8f6a928c203832916797b49e43ed953f8a6a1800e1155812c7",
+    "bytes": 4265
+  },
+  {
+    "path": "evidence/b21-acceptance/live/watchdog/incident-02.jsonl",
+    "sha256": "20da26a4203a8bbd9d3d489f6b844612590d01f62d2e28a9da451a4864471d7f",
+    "bytes": 4296
+  },
+  {
+    "path": "evidence/b21-acceptance/live/watchdog/results.json",
+    "sha256": "2bd59b3af13c7f3eb3ec86520b652b50f70b60e57d0e7e54da36e8eb0a979595",
+    "bytes": 3797
+  },
+  {
+    "path": "evidence/b21-acceptance/live/watchdog/watchdog.jsonl",
+    "sha256": "1e7c031b3709aacb565389f903b53aad15cc53118a422b1d999c2dac06a9e605",
+    "bytes": 3582
+  }
+]

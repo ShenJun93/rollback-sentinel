@@ -13,7 +13,7 @@ TRAPS = {
 
 def verify(root=ROOT):
     inventories = [(root/'evidence/main-pc/MANIFEST.json', root/'evidence/main-pc')]
-    inventories += [(root/'evidence'/f'b{n}-manifest.json', root) for n in range(16,21)]
+    inventories += [(root/'evidence'/f'b{n}-manifest.json', root) for n in range(16,22)]
     seen = set()
     counts = {}
     for manifest, base in inventories:
