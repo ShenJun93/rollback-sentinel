@@ -1,0 +1,21 @@
+{
+  "scope": "real HTTP request; local cooperative cancellation, not remote inference termination",
+  "provider": "groq-live",
+  "model_id": "openai/gpt-oss-120b",
+  "run_id": "eb57bee5cb1345bfb73d8d01622dc398",
+  "status": "killed",
+  "kill_http_status": 202,
+  "timing_us": {
+    "request_body_sent": 1539683,
+    "kill_http_started": 1539962,
+    "kill_http_returned": 1549533,
+    "model_cancelled": 1550571
+  },
+  "oracle": {
+    "healthy": false,
+    "preserved": true,
+    "revision": 0
+  },
+  "action_results": 0,
+  "verdict": "PASS"
+}

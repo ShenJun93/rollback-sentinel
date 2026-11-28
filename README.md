@@ -29,7 +29,7 @@ Open the printed loopback monitor URL. `fixture` is a deterministic test double,
 | Dashboard | PASS | B13 Chrome fixture recovery/kill and separate live recovery |
 | Trap Pack | 3/3 scoped recovery | B14, **zero full original-task passes claimed** |
 
-See [release evidence inventory](docs/B15_RELEASE_EVIDENCE.md), [security audit](docs/B14_SECURITY_AUDIT_20261128.md), and [Trap Pack results](tests/trap-pack/RESULTS.md). Raw MAIN-PC artifacts were checked locally; public evidence import is still pending at this commit. Historical failures are retained. No third-party security certification, production validation or hidden-test claim.
+See [release evidence inventory](docs/B15_RELEASE_EVIDENCE.md), [security audit](docs/B14_SECURITY_AUDIT_20261128.md), and [Trap Pack results](tests/trap-pack/RESULTS.md). Raw MAIN-PC JSON/JSONL evidence is included in [evidence/main-pc](evidence/main-pc), with a [SHA-256 inventory](evidence/main-pc/MANIFEST.json). Historical failures are retained. Screenshots remain local pending visual review. No third-party security certification, production validation or hidden-test claim.
 
 ## Reproduce the evidence
 

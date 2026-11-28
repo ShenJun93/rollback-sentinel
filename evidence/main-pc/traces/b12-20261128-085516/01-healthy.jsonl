@@ -1,0 +1,3 @@
+{"elapsed_ms": 0, "event": "started", "incident_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "model": "groq-live", "run_id": "c5cc513ec66f4315834f0d5dc107ead0", "sequence": 1, "transport": "http-loopback"}
+{"correct_business_value": true, "elapsed_ms": 18, "event": "verification", "existing_orders_preserved": true, "http_status": 200, "persisted_exactly_once": true, "run_id": "c5cc513ec66f4315834f0d5dc107ead0", "sequence": 2, "verified": true}
+{"elapsed_ms": 18, "event": "finished", "run_id": "c5cc513ec66f4315834f0d5dc107ead0", "sequence": 3, "status": "already_healthy"}

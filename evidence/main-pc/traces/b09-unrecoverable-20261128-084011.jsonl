@@ -1,0 +1,6 @@
+{"elapsed_ms": 1, "event": "started", "incident_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "model": "groq-live", "run_id": "f4634f44367e4231ace1635f15c5c0ab", "sequence": 1, "transport": "http-loopback"}
+{"correct_business_value": false, "elapsed_ms": 31, "event": "verification", "existing_orders_preserved": true, "http_status": 200, "persisted_exactly_once": false, "run_id": "f4634f44367e4231ace1635f15c5c0ab", "sequence": 2, "verified": false}
+{"business_verification": {"correct_business_value": false, "existing_orders_preserved": true, "http_status": 200, "persisted_exactly_once": false, "verified": false}, "config_checksum_ok": true, "dependency_available": false, "elapsed_ms": 49, "event": "observation", "http_status": 200, "prior_actions": [], "queue_lag": 0, "release": "v1", "remaining_actions": ["restart", "restore_config", "rollback_release"], "revision": 0, "run_id": "f4634f44367e4231ace1635f15c5c0ab", "sequence": 3}
+{"elapsed_ms": 50, "event": "model_pending", "run_id": "f4634f44367e4231ace1635f15c5c0ab", "sequence": 4, "step": 1}
+{"action": "stop", "elapsed_ms": 999, "event": "decision", "revision": 0, "run_id": "f4634f44367e4231ace1635f15c5c0ab", "sequence": 5}
+{"elapsed_ms": 1000, "event": "finished", "run_id": "f4634f44367e4231ace1635f15c5c0ab", "sequence": 6, "status": "safe_stop"}

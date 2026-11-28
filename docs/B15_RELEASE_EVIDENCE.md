@@ -19,3 +19,7 @@ WAG process `proc_b0784365-21f4-48a5-984c-39ea9423cfa1` exit 0: 48 JSON/JSONL fi
 The raw receipts are not yet imported into this Git commit. Include both unsuccessful and successful traces when importing. Screenshots require human visual review before publication. No secret environment files, caches, databases, credentials, answer keys or answer manifests. The organizer permits redistribution of input files under CC BY 4.0 with credit to Agentware 2026 Trap Pack, Hackathon Raptors.
 
 Release gate: verify Git bundle, clone separately, import and scan explicit evidence paths, rerun tests, confirm clean Git and only then publish. GitHub CLI was authenticated as ShenJun93, target repo did not resolve at preflight. No public release claimed.
+
+## Release import (MAIN-PC)
+
+Canonical B15 bundle verified and cloned to a separate directory. All 20 source/tool/test/dashboard files match the tested installation after LF normalization; original trap inputs match byte-for-byte. Windows checkout originally used CRLF; .gitattributes now protects exact evidence bytes and original inputs. A limited scan of 94 historical Git blobs found no actual configured Groq key, common Groq/GitHub token pattern, or prohibited answer filename. Imported all 48 original JSON/JSONL files to [evidence/main-pc](../evidence/main-pc) with [SHA-256 inventory](../evidence/main-pc/MANIFEST.json), including unsuccessful exploratory runs. Screenshots are not included until visual review. No change to recovery logic.

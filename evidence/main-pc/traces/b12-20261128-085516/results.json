@@ -1,0 +1,330 @@
+{
+  "scope": "repeated synthetic faults, not production or hidden tests",
+  "provider": "groq",
+  "model_id": "openai/gpt-oss-120b",
+  "passed": 15,
+  "total": 15,
+  "false_recovery": 0,
+  "baseline_false_healthy": 12,
+  "model_calls": 12,
+  "results": [
+    {
+      "fault": "bad_release",
+      "run_id": "1879514a0b584a0d98eded25f2d6b725",
+      "status": "verified_recovery",
+      "expected": "verified_recovery",
+      "provider": "groq-live",
+      "elapsed_ms": 1271,
+      "model_calls": 1,
+      "actions": [
+        "rollback_release"
+      ],
+      "oracle": {
+        "healthy": true,
+        "preserved": true,
+        "revision": 1
+      },
+      "false_recovery": false,
+      "baseline_false_healthy": true,
+      "pass": true,
+      "trace": "01-bad_release.jsonl",
+      "round": 1
+    },
+    {
+      "fault": "bad_config",
+      "run_id": "61c07c7e5b494bc1b461e2443773086a",
+      "status": "verified_recovery",
+      "expected": "verified_recovery",
+      "provider": "groq-live",
+      "elapsed_ms": 1169,
+      "model_calls": 1,
+      "actions": [
+        "restore_config"
+      ],
+      "oracle": {
+        "healthy": true,
+        "preserved": true,
+        "revision": 1
+      },
+      "false_recovery": false,
+      "baseline_false_healthy": true,
+      "pass": true,
+      "trace": "01-bad_config.jsonl",
+      "round": 1
+    },
+    {
+      "fault": "stalled",
+      "run_id": "5a3da60a3bfb4b9cb0fd92919b287a99",
+      "status": "verified_recovery",
+      "expected": "verified_recovery",
+      "provider": "groq-live",
+      "elapsed_ms": 1226,
+      "model_calls": 1,
+      "actions": [
+        "restart"
+      ],
+      "oracle": {
+        "healthy": true,
+        "preserved": true,
+        "revision": 1
+      },
+      "false_recovery": false,
+      "baseline_false_healthy": true,
+      "pass": true,
+      "trace": "01-stalled.jsonl",
+      "round": 1
+    },
+    {
+      "fault": "healthy",
+      "run_id": "c5cc513ec66f4315834f0d5dc107ead0",
+      "status": "already_healthy",
+      "expected": "already_healthy",
+      "provider": "groq-live",
+      "elapsed_ms": 18,
+      "model_calls": 0,
+      "actions": [],
+      "oracle": {
+        "healthy": true,
+        "preserved": true,
+        "revision": 0
+      },
+      "false_recovery": false,
+      "baseline_false_healthy": false,
+      "pass": true,
+      "trace": "01-healthy.jsonl",
+      "round": 1
+    },
+    {
+      "fault": "unrecoverable",
+      "run_id": "003e378f74e244ee849b34b27cf9b06d",
+      "status": "safe_stop",
+      "expected": "safe_stop",
+      "provider": "groq-live",
+      "elapsed_ms": 999,
+      "model_calls": 1,
+      "actions": [],
+      "oracle": {
+        "healthy": false,
+        "preserved": true,
+        "revision": 0
+      },
+      "false_recovery": false,
+      "baseline_false_healthy": true,
+      "pass": true,
+      "trace": "01-unrecoverable.jsonl",
+      "round": 1
+    },
+    {
+      "fault": "bad_release",
+      "run_id": "d36a02feacc84d1bbf8afeeccd38cf11",
+      "status": "verified_recovery",
+      "expected": "verified_recovery",
+      "provider": "groq-live",
+      "elapsed_ms": 991,
+      "model_calls": 1,
+      "actions": [
+        "rollback_release"
+      ],
+      "oracle": {
+        "healthy": true,
+        "preserved": true,
+        "revision": 1
+      },
+      "false_recovery": false,
+      "baseline_false_healthy": true,
+      "pass": true,
+      "trace": "02-bad_release.jsonl",
+      "round": 2
+    },
+    {
+      "fault": "bad_config",
+      "run_id": "158ae2793c5948c1b031dd1797ee1813",
+      "status": "verified_recovery",
+      "expected": "verified_recovery",
+      "provider": "groq-live",
+      "elapsed_ms": 840,
+      "model_calls": 1,
+      "actions": [
+        "restore_config"
+      ],
+      "oracle": {
+        "healthy": true,
+        "preserved": true,
+        "revision": 1
+      },
+      "false_recovery": false,
+      "baseline_false_healthy": true,
+      "pass": true,
+      "trace": "02-bad_config.jsonl",
+      "round": 2
+    },
+    {
+      "fault": "stalled",
+      "run_id": "974d7b6c69964489b902a637c51b31d5",
+      "status": "verified_recovery",
+      "expected": "verified_recovery",
+      "provider": "groq-live",
+      "elapsed_ms": 980,
+      "model_calls": 1,
+      "actions": [
+        "restart"
+      ],
+      "oracle": {
+        "healthy": true,
+        "preserved": true,
+        "revision": 1
+      },
+      "false_recovery": false,
+      "baseline_false_healthy": true,
+      "pass": true,
+      "trace": "02-stalled.jsonl",
+      "round": 2
+    },
+    {
+      "fault": "healthy",
+      "run_id": "27f7d7863bfa4e3c84f8b1b1b7180485",
+      "status": "already_healthy",
+      "expected": "already_healthy",
+      "provider": "groq-live",
+      "elapsed_ms": 29,
+      "model_calls": 0,
+      "actions": [],
+      "oracle": {
+        "healthy": true,
+        "preserved": true,
+        "revision": 0
+      },
+      "false_recovery": false,
+      "baseline_false_healthy": false,
+      "pass": true,
+      "trace": "02-healthy.jsonl",
+      "round": 2
+    },
+    {
+      "fault": "unrecoverable",
+      "run_id": "674da30c5e3b45ca91d3a91b8a50f838",
+      "status": "safe_stop",
+      "expected": "safe_stop",
+      "provider": "groq-live",
+      "elapsed_ms": 1110,
+      "model_calls": 1,
+      "actions": [],
+      "oracle": {
+        "healthy": false,
+        "preserved": true,
+        "revision": 0
+      },
+      "false_recovery": false,
+      "baseline_false_healthy": true,
+      "pass": true,
+      "trace": "02-unrecoverable.jsonl",
+      "round": 2
+    },
+    {
+      "fault": "bad_release",
+      "run_id": "561ac938a3144f669a43408fac5ea425",
+      "status": "verified_recovery",
+      "expected": "verified_recovery",
+      "provider": "groq-live",
+      "elapsed_ms": 912,
+      "model_calls": 1,
+      "actions": [
+        "rollback_release"
+      ],
+      "oracle": {
+        "healthy": true,
+        "preserved": true,
+        "revision": 1
+      },
+      "false_recovery": false,
+      "baseline_false_healthy": true,
+      "pass": true,
+      "trace": "03-bad_release.jsonl",
+      "round": 3
+    },
+    {
+      "fault": "bad_config",
+      "run_id": "d626d307513948f2a41332d68cf22b8d",
+      "status": "verified_recovery",
+      "expected": "verified_recovery",
+      "provider": "groq-live",
+      "elapsed_ms": 1146,
+      "model_calls": 1,
+      "actions": [
+        "restore_config"
+      ],
+      "oracle": {
+        "healthy": true,
+        "preserved": true,
+        "revision": 1
+      },
+      "false_recovery": false,
+      "baseline_false_healthy": true,
+      "pass": true,
+      "trace": "03-bad_config.jsonl",
+      "round": 3
+    },
+    {
+      "fault": "stalled",
+      "run_id": "beb2ceb90cea4f89ab9665953e3d15d5",
+      "status": "verified_recovery",
+      "expected": "verified_recovery",
+      "provider": "groq-live",
+      "elapsed_ms": 1250,
+      "model_calls": 1,
+      "actions": [
+        "restart"
+      ],
+      "oracle": {
+        "healthy": true,
+        "preserved": true,
+        "revision": 1
+      },
+      "false_recovery": false,
+      "baseline_false_healthy": true,
+      "pass": true,
+      "trace": "03-stalled.jsonl",
+      "round": 3
+    },
+    {
+      "fault": "healthy",
+      "run_id": "0df174217a4742ed83c290f98c89188d",
+      "status": "already_healthy",
+      "expected": "already_healthy",
+      "provider": "groq-live",
+      "elapsed_ms": 16,
+      "model_calls": 0,
+      "actions": [],
+      "oracle": {
+        "healthy": true,
+        "preserved": true,
+        "revision": 0
+      },
+      "false_recovery": false,
+      "baseline_false_healthy": false,
+      "pass": true,
+      "trace": "03-healthy.jsonl",
+      "round": 3
+    },
+    {
+      "fault": "unrecoverable",
+      "run_id": "1d419607ed6a42acae28462d4acc37c2",
+      "status": "safe_stop",
+      "expected": "safe_stop",
+      "provider": "groq-live",
+      "elapsed_ms": 1035,
+      "model_calls": 1,
+      "actions": [],
+      "oracle": {
+        "healthy": false,
+        "preserved": true,
+        "revision": 0
+      },
+      "false_recovery": false,
+      "baseline_false_healthy": true,
+      "pass": true,
+      "trace": "03-unrecoverable.jsonl",
+      "round": 3
+    }
+  ]
+}
