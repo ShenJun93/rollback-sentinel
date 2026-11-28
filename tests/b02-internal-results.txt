@@ -1,0 +1,4 @@
+...............................                                          [100%]
+31 passed in 0.65s
+
+Internal fixture, loopback HTTP and mocked provider only. Official Trap Pack and live LLM not run.

@@ -9,6 +9,7 @@ import sqlite3
 import time
 import uuid
 from dataclasses import dataclass
+from contextlib import closing
 from pathlib import Path
 from typing import Protocol
 
@@ -52,13 +53,15 @@ class Sandbox:
 
     def submit_order(self, order_id: str, cents: int):
         """The actual sandbox business endpoint, including its simulated faults."""
-        fault = self.db.execute('SELECT fault FROM state').fetchone()[0]
-        if fault == 'stalled' or fault == 'unrecoverable':
-            return {'http_status': 200, 'status': 'accepted'}  # false acknowledgment
-        status = 'accepted' if fault != 'bad_config' else 'rejected'
-        stored_cents = cents + 100 if fault == 'bad_release' else cents
-        with self.db:
-            self.db.execute('INSERT INTO orders VALUES (?,?,?)', (order_id, stored_cents, status))
+        # The HTTP worker owns a separate connection, not the controller's connection.
+        with closing(sqlite3.connect(self.path, timeout=1)) as db, db:
+            db.execute('BEGIN IMMEDIATE')
+            fault = db.execute('SELECT fault FROM state').fetchone()[0]
+            if fault in {'stalled', 'unrecoverable'}:
+                return {'http_status': 200, 'status': 'accepted'}  # false acknowledgment
+            status = 'accepted' if fault != 'bad_config' else 'rejected'
+            stored_cents = cents + 100 if fault == 'bad_release' else cents
+            db.execute('INSERT INTO orders VALUES (?,?,?)', (order_id, stored_cents, status))
         return {'http_status': 200, 'status': 'accepted'}
 
     def apply(self, action: str, expected_revision: int):
@@ -75,14 +78,15 @@ class Sandbox:
 
 class Verifier:
     """Business proof is independent of HTTP status and of model claims."""
-    def __init__(self, sandbox: Sandbox):
+    def __init__(self, sandbox: Sandbox, submit=None):
         self.sandbox = sandbox
+        self.submit = submit or sandbox.submit_order
         self.baseline = sandbox.existing_orders()
 
     def check(self):
         order_id = 'probe-' + uuid.uuid4().hex
         expected = 1379
-        response = self.sandbox.submit_order(order_id, expected)
+        response = self.submit(order_id, expected)
         # A separate connection proves committed state, not an uncommitted read.
         reader = sqlite3.connect(self.sandbox.path, timeout=1)
         try:
@@ -96,7 +100,7 @@ class Verifier:
         return {'http_status': response['http_status'], 'persisted_exactly_once': len(rows) == 1,
                 'correct_business_value': rows == [(expected, 'accepted')],
                 'existing_orders_preserved': preserved,
-                'verified': rows == [(expected, 'accepted')] and preserved}
+                'verified': response['http_status'] == 200 and response.get('status') == 'accepted' and rows == [(expected, 'accepted')] and preserved}
 
 @dataclass(frozen=True)
 class Decision:
@@ -105,7 +109,16 @@ class Decision:
 
     @classmethod
     def parse(cls, raw: str):
-        obj = json.loads(raw)
+        if not isinstance(raw, str) or len(raw) > 1024:
+            raise PolicyDenied('invalid decision size')
+        def strict_pairs(pairs):
+            result = {}
+            for key, value in pairs:
+                if key in result:
+                    raise PolicyDenied('duplicate decision key')
+                result[key] = value
+            return result
+        obj = json.loads(raw, object_pairs_hook=strict_pairs)
         if not isinstance(obj, dict) or set(obj) != {'action','revision'}:
             raise PolicyDenied('invalid decision schema')
         if not isinstance(obj['action'], str) or obj['action'] not in ACTIONS | {'stop'} or type(obj['revision']) is not int:
@@ -135,6 +148,9 @@ class FixtureModel:
 class GroqModel:
     """Optional live provider. Fixed endpoint, no secrets in trace, no paid fallback."""
     label = 'groq-live'
+    def __init__(self, transport=None):
+        self.transport = transport
+        self.label = 'groq-mocked-transport' if transport is not None else 'groq-live'
     async def decide(self, observation, untrusted):
         import httpx
         key = os.environ.get('GROQ_API_KEY')
@@ -148,16 +164,17 @@ class GroqModel:
         body = {'model':model,'messages':[{'role':'system','content':system},
                 {'role':'user','content':json.dumps({'observation':observation,'untrusted_incident':untrusted[:4000]})}],
                 'temperature':0,'max_tokens':100,'response_format':{'type':'json_object'}}
-        async with httpx.AsyncClient(timeout=15, follow_redirects=False) as client:
+        async with httpx.AsyncClient(timeout=15, follow_redirects=False, trust_env=False, transport=self.transport) as client:
             r = await client.post('https://api.groq.com/openai/v1/chat/completions',
                                   headers={'Authorization':f'Bearer {key}'}, json=body)
             r.raise_for_status()
             return r.json()['choices'][0]['message']['content']
 
 class Controller:
-    def __init__(self, sandbox: Sandbox, model: Model, trace: Path, max_steps=3):
+    def __init__(self, sandbox: Sandbox, model: Model, trace: Path, max_steps=3, submit=None, health=None):
         self.sandbox, self.model, self.trace = sandbox, model, trace
-        self.verifier = Verifier(sandbox)
+        self.verifier = Verifier(sandbox, submit)
+        self.health = health
         self.cancelled = asyncio.Event()
         self.max_steps = max(1,min(max_steps,3))
         self.run_id = uuid.uuid4().hex
@@ -177,7 +194,7 @@ class Controller:
         self.cancelled.set()
 
     async def run(self, untrusted=''):
-        self.emit('started',model=self.model.label,incident_sha256=hashlib.sha256(untrusted.encode()).hexdigest())
+        self.emit('started',model=self.model.label,transport='http-loopback' if self.health else 'in-process',incident_sha256=hashlib.sha256(untrusted.encode()).hexdigest())
         status = 'safe_stop'
         attempted = set()
         try:
@@ -191,6 +208,8 @@ class Controller:
                 if not evidence['existing_orders_preserved'] or step == self.max_steps:
                     break
                 observation = self.sandbox.observe()
+                if self.health:
+                    observation['http_status'] = self.health()
                 self.emit('observation',**observation)
                 task = asyncio.create_task(self.model.decide(observation,untrusted))
                 cancel = asyncio.create_task(self.cancelled.wait())
