@@ -131,6 +131,7 @@ class ProcessSandbox:
         if action not in ACTIONS or type(expected_revision) is not int: raise PolicyDenied('invalid action')
         before=self.observe()
         if before['revision']!=expected_revision: raise PolicyDenied('stale state')
+        if not before['dependency_available']: raise PolicyDenied('required dependency unavailable')
         if (action=='rollback_release' and before['release']=='v1') or (action=='restore_config' and before['config_checksum_ok']):
             return {'changed':False,'revision':expected_revision}
         old=self.process

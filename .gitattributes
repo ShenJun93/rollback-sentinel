@@ -2,3 +2,4 @@
 tests/trap-pack/inputs/** -text
 evidence/main-pc/** -text
 evidence/b16-*/** -text
+evidence/b17-*/** -text

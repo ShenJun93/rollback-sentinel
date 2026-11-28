@@ -1,0 +1,14 @@
+{
+  "scope": "bounded monitoring of owned process; independent test-harness injection; no production",
+  "provider": "groq-live",
+  "model_id": "openai/gpt-oss-120b",
+  "status": "watch_window_complete",
+  "injections": [],
+  "incidents": [],
+  "healthy_probes": 8,
+  "total_probes": 8,
+  "monitoring_resumed": 0,
+  "changed_actions_per_incident": [],
+  "no_unrecoverable_effect": true,
+  "pass": true
+}

@@ -1,0 +1,7 @@
+{"checks": 8, "elapsed_ms": 0, "event": "watch_started", "incident_budget": 2, "interval_seconds": 0.2, "provider": "groq-live", "sequence": 1}
+{"check": 1, "correct_business_value": true, "elapsed_ms": 19, "event": "watch_probe", "existing_orders_preserved": true, "expected_probe": {"cents": 1379, "status": "accepted"}, "http_status": 200, "observed_probe_rows": [{"cents": 1379, "status": "accepted"}], "persisted_exactly_once": true, "sequence": 2, "verified": true}
+{"check": 2, "correct_business_value": true, "elapsed_ms": 267, "event": "watch_probe", "existing_orders_preserved": true, "expected_probe": {"cents": 1379, "status": "accepted"}, "http_status": 200, "observed_probe_rows": [{"cents": 1379, "status": "accepted"}], "persisted_exactly_once": true, "sequence": 3, "verified": true}
+{"check": 3, "correct_business_value": false, "elapsed_ms": 502, "event": "watch_probe", "existing_orders_preserved": true, "expected_probe": {"cents": 1379, "status": "accepted"}, "http_status": 200, "observed_probe_rows": [], "persisted_exactly_once": false, "sequence": 4, "verified": false}
+{"check": 3, "elapsed_ms": 502, "event": "incident_detected", "sequence": 5}
+{"elapsed_ms": 1872, "event": "incident_finished", "run_id": "18ecec062f5c4581a25c1d6875d05f3d", "sequence": 6, "status": "safe_stop", "trace": "incident-01.jsonl"}
+{"elapsed_ms": 1873, "event": "watch_finished", "incidents": 1, "sequence": 7, "status": "escalated"}
