@@ -4,6 +4,7 @@ import secrets
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import httpx
+from .sentinel import strict_pairs, PolicyDenied
 
 class OrderService:
     def __init__(self, sandbox):
@@ -37,11 +38,11 @@ class OrderService:
                 try:
                     size = int(self.headers.get('Content-Length', '0'))
                     if not 0 < size <= 1024: raise ValueError()
-                    obj = json.loads(self.rfile.read(size))
+                    obj = json.loads(self.rfile.read(size), object_pairs_hook=strict_pairs)
                     if not isinstance(obj,dict) or set(obj) != {'id','cents'}: raise ValueError()
                     ident, cents = obj['id'], obj['cents']
                     if not isinstance(ident,str) or not ident.startswith('probe-') or len(ident)>64 or type(cents) is not int or not 0 < cents <= 100000: raise ValueError()
-                except (ValueError, TypeError, TimeoutError):
+                except (ValueError, TypeError, TimeoutError, PolicyDenied):
                     self.reply(400, {'error':'invalid order'}); return
                 try:
                     result = sandbox.submit_order(ident, cents)

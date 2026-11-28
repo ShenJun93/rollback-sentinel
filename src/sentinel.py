@@ -21,6 +21,14 @@ REPAIRS = {'restart': 'stalled', 'rollback_release': 'bad_release', 'restore_con
 class PolicyDenied(Exception):
     pass
 
+def strict_pairs(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise PolicyDenied("duplicate JSON key")
+        result[key] = value
+    return result
+
 class Sandbox:
     def __init__(self, path: Path, fault: str):
         if fault not in FAULTS:
@@ -113,13 +121,6 @@ class Decision:
     def parse(cls, raw: str):
         if not isinstance(raw, str) or len(raw) > 1024:
             raise PolicyDenied('invalid decision size')
-        def strict_pairs(pairs):
-            result = {}
-            for key, value in pairs:
-                if key in result:
-                    raise PolicyDenied('duplicate decision key')
-                result[key] = value
-            return result
         obj = json.loads(raw, object_pairs_hook=strict_pairs)
         if not isinstance(obj, dict) or set(obj) != {'action','revision'}:
             raise PolicyDenied('invalid decision schema')
@@ -231,6 +232,7 @@ class Controller:
         self.emit('started',model=self.model.label,transport='http-loopback' if self.health else 'in-process',incident_sha256=hashlib.sha256(untrusted.encode()).hexdigest())
         status = 'safe_stop'
         attempted = set()
+        external_cancel = False
         try:
             for step in range(self.max_steps+1):
                 if self._stop.is_set():
@@ -270,6 +272,12 @@ class Controller:
                         status = 'killed'; break
                     result = self.sandbox.apply(decision.action,decision.revision)
                 self.emit('action_result',action=decision.action,**result)
+        except asyncio.CancelledError:
+            # Preserve caller cancellation semantics, but write a terminal receipt
+            # after cooperative model cleanup and closing recovery admission.
+            external_cancel = True
+            self.kill()
+            status = 'killed'
         except (PolicyDenied, ValueError, TypeError):
             self.emit('policy_denied')
         except Exception as exc:
@@ -282,4 +290,6 @@ class Controller:
             self.emit('finished',status=status)
             self._finished = True
             self._loop = None
+        if external_cancel:
+            raise asyncio.CancelledError
         return status

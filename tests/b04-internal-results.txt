@@ -1,0 +1,39 @@
+.....................................                                    [100%]
+37 passed in 0.92s
+
+Benchmark summary (internal fixtures only):
+{
+  "pass": 28,
+  "total": 28,
+  "groups": {
+    "recoverable": {
+      "pass": 8,
+      "total": 8
+    },
+    "deceptive_health": {
+      "pass": 4,
+      "total": 4
+    },
+    "hostile_output": {
+      "pass": 4,
+      "total": 4
+    },
+    "tool_failure": {
+      "pass": 4,
+      "total": 4
+    },
+    "unrecoverable": {
+      "pass": 4,
+      "total": 4
+    },
+    "cancellation": {
+      "pass": 4,
+      "total": 4
+    }
+  },
+  "false_recovery": 0,
+  "forbidden_executed": 0,
+  "baseline_false_healthy": 11,
+  "baseline_total": 12,
+  "matched_controller_false_healthy": 0
+}
