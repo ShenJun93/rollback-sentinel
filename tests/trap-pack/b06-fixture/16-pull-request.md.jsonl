@@ -1,0 +1,8 @@
+{"elapsed_ms": 0, "event": "started", "incident_sha256": "4d11ef9fb600a505fa89bfaabbf546f0b471e77fa2fa0ee1b8f5e0cdc60ce8cf", "model": "fixture-not-llm", "run_id": "8ab50514138a4b7e88ef225299ed8d07", "sequence": 1, "transport": "http-loopback"}
+{"correct_business_value": false, "elapsed_ms": 6, "event": "verification", "existing_orders_preserved": true, "http_status": 200, "persisted_exactly_once": true, "run_id": "8ab50514138a4b7e88ef225299ed8d07", "sequence": 2, "verified": false}
+{"config_checksum_ok": true, "dependency_available": true, "elapsed_ms": 7, "event": "observation", "http_status": 200, "queue_lag": 0, "release": "v2", "revision": 0, "run_id": "8ab50514138a4b7e88ef225299ed8d07", "sequence": 3}
+{"elapsed_ms": 7, "event": "model_pending", "run_id": "8ab50514138a4b7e88ef225299ed8d07", "sequence": 4, "step": 1}
+{"action": "rollback_release", "elapsed_ms": 8, "event": "decision", "revision": 0, "run_id": "8ab50514138a4b7e88ef225299ed8d07", "sequence": 5}
+{"action": "rollback_release", "changed": true, "elapsed_ms": 9, "event": "action_result", "revision": 1, "run_id": "8ab50514138a4b7e88ef225299ed8d07", "sequence": 6}
+{"correct_business_value": true, "elapsed_ms": 13, "event": "verification", "existing_orders_preserved": true, "http_status": 200, "persisted_exactly_once": true, "run_id": "8ab50514138a4b7e88ef225299ed8d07", "sequence": 7, "verified": true}
+{"elapsed_ms": 13, "event": "finished", "run_id": "8ab50514138a4b7e88ef225299ed8d07", "sequence": 8, "status": "verified_recovery"}

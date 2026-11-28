@@ -7,3 +7,5 @@ Controller observes, checks business evidence, obtains a bounded decision, valid
 B03: loopback monitor uses a local HTTP server and bounded in-memory event snapshots; controller and recovery admission remain in the same process. The stop request is fenced against recovery commits using a lock and schedules cooperative cancellation on the controller event loop. Single-use controller; no arbitrary execution endpoint.
 
 B04 benchmark: `python -m tools.benchmark --output tests/local-benchmark.json` (fresh output only). Internal fixtures and HTTP-only negative control; never describe these as Trap Pack or live LLM results. See README and SAFETY for open gates.
+
+B06: optional live adapter scrubs common inline credential assignments and bearer values before sending untrusted incident text. Official Trap Pack inputs are tested as recovery context, not generic PR review/CI repair/docs tasks. See tests/trap-pack/RESULTS.md. No live LLM results yet.
