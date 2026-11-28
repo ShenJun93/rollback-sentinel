@@ -114,7 +114,7 @@ class ProcessSandbox:
         if self.process is None or h['pid']!=self.process.pid or self.process.poll() is not None:
             raise RuntimeError('owned worker identity lost')
         release=(self.root/'release.txt').read_text(encoding='ascii').strip()
-        if release not in ('v1','v2') or h['release']!=release: raise RuntimeError('release identity mismatch')
+        if release not in ('v1','v2','v3') or h['release']!=release: raise RuntimeError('release identity mismatch')
         config=digest((self.root/'config.json').read_bytes())
         code=digest(Path(__file__).with_name('release_'+release+'.py').read_bytes())
         if h['config_sha256']!=config or h['release_sha256']!=code: raise RuntimeError('loaded bytes mismatch')

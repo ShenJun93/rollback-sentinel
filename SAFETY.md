@@ -1,4 +1,17 @@
-# Safety (B03 checkpoint)
+# Safety - current scope (B20)
+
+- Authority: action-only provider schema, trusted revision binding, fixed allowlist, bounded decisions, disposable owned process/files/database. No production or arbitrary command authority.
+- Verification: independent committed-order read, original-order preservation, PID/release/config receipts. Missing dependency fences all process recovery actions.
+- Stop: authenticated loopback endpoint, recovery-admission fence and cooperative local cancellation. B19 live process kill passed twice with unchanged PID, revision and hashes. Already-admitted effects may complete before acceptance; synchronous probes/actions are not forcibly interrupted; remote inference termination is unproven.
+- Budget: six provider attempts per model session, bounded serialized request bytes and completion tokens. Failed/cancelled attempts count; missing usage is unknown. List-rate estimate is not actual billing or account-level spend cap.
+- Audit: exclusive trace creation, sequence, observed state, action receipts, verification, usage; optional trusted SHA-256 and recorded-decision replay for predefined compound cases. No authenticity claim without an independently trusted hash.
+- Limits: designed faults, synthetic data, finite watchdog, no production or real external dependency recovery. Process/file effects and SQLite revision are not atomic across abrupt failure. Monitor is single-run, not watchdog-wide. Hybrid is experimental; two designed drift cases. Redaction is best-effort, not DLP. Official Trap Pack inputs were used for scoped recovery only.
+
+See [B16](docs/B16_PROCESS_RECOVERY.md), [B17](docs/B17_AUTONOMOUS_WATCHDOG.md), [B18](docs/B18_COMPOUND_AND_BASELINE.md), [B19](docs/B19_SAFETY_AND_REPLAY.md), [B20](docs/B20_HYBRID_EXPERIMENT.md). Historical open gates below reflect their original checkpoints.
+
+---
+
+## Historical safety notes (B03-B14)
 
 - Guardrails in code: fixed action allowlist, strict decision schema, revision check, disposable database exclusive creation, capped decision attempts, no production capabilities.
 - Independent evidence: synthetic order persisted and checked from another connection, original order preservation, scoped probe cleanup. Nominal HTTP status does not decide recovery.

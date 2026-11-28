@@ -14,7 +14,7 @@ from pathlib import Path
 
 from .sentinel import strict_pairs, PolicyDenied
 
-RELEASES = {'v1': 'src.release_v1', 'v2': 'src.release_v2'}
+RELEASES = {'v1': 'src.release_v1', 'v2': 'src.release_v2', 'v3': 'src.release_v3'}
 
 
 def main():
@@ -29,8 +29,15 @@ def main():
     release_hash = hashlib.sha256(Path(module.__file__).read_bytes()).hexdigest()
     config = (root/'config.json').read_bytes()
     config_hash = hashlib.sha256(config).hexdigest()
-    accept = json.loads(config)['accept_orders'] is True
-    jobs = queue.Queue(maxsize=32)
+    settings = json.loads(config)
+    accept = settings['accept_orders'] is True
+    adjustment = settings.get('price_adjustment_cents', 0)
+    capacity = settings.get('queue_capacity', 32)
+    if type(adjustment) is not int or not -1000 <= adjustment <= 1000:
+        raise ValueError('invalid price adjustment')
+    if type(capacity) is not int or not 1 <= capacity <= 128:
+        raise ValueError('invalid queue capacity')
+    jobs = queue.Queue(maxsize=capacity)
 
     def consume():
         while True:
@@ -39,7 +46,7 @@ def main():
                 if (root/'dependency.ready').is_file():
                     with closing(sqlite3.connect(root/'orders.db', timeout=1)) as db, db:
                         db.execute('INSERT INTO orders VALUES (?,?,?)',
-                                   (ident, module.order_cents(cents), 'accepted' if accept else 'rejected'))
+                                   (ident, module.order_cents(cents)+adjustment, 'accepted' if accept else 'rejected'))
                 result.append(200)
             except sqlite3.Error:
                 result.append(409)

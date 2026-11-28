@@ -3,3 +3,5 @@ __pycache__/
 .pytest_cache/
 *.db
 .venv/
+# Local B19 screenshots awaiting visual review; raw receipts are tracked.
+/evidence/b19-live-de97e932444f/browser/*.png

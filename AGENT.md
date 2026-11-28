@@ -1,4 +1,12 @@
-# Agent architecture (B03 checkpoint)
+# Agent architecture - B20
+
+Independent business verification drives the constrained controller. Model decisions are bound to trusted observed revisions, and only fixed recovery actions are admitted. The process backend controls a disposable child worker and fixed release/config files. The bounded watchdog opens a fresh controller on failed verification, without receiving the fault label; it resumes monitoring after recovery or stops on escalation/budget exhaustion. The Groq adapter uses strict action-only output, session request bounds, usage receipts and best-effort incident scrubbing. Hybrid remains an optional experiment, not the default.
+
+See [README](README.md), [SAFETY](SAFETY.md), [B16](docs/B16_PROCESS_RECOVERY.md), [B17](docs/B17_AUTONOMOUS_WATCHDOG.md), [B18](docs/B18_COMPOUND_AND_BASELINE.md), [B19](docs/B19_SAFETY_AND_REPLAY.md) and [B20](docs/B20_HYBRID_EXPERIMENT.md). Historical notes below describe their own checkpoints.
+
+---
+
+## Historical architecture notes (B03-B14)
 
 Track: Developer Workflow. Goal: unattended first response for a synthetic order service.
 
