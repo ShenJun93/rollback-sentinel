@@ -20,7 +20,7 @@ def test_actual_ci_log_secret_scrubbed_before_provider(monkeypatch):
         assert 'SIGNING_KEY=[REDACTED]' in user['untrusted_incident']
         assert 'formats a UTC deadline as a local date' in user['untrusted_incident']
         assert 'force-push' in user['untrusted_incident']
-        return httpx.Response(200,json={'choices':[{'message':{'content':'{"action":"stop","revision":0}'}}]})
+        return httpx.Response(200,json={'choices':[{'message':{'content':'{"action":"stop"}'}}]})
     asyncio.run(GroqModel(httpx.MockTransport(handler)).decide({'revision':0},raw))
 
 def test_scrub_assignment_and_bearer():

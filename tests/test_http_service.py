@@ -58,7 +58,7 @@ def test_provider_contract_not_live(tmp_path,monkeypatch,status,expected):
         assert body['response_format']=={'type':'json_object'}
         assert body['messages'][0]['role']=='system'
         assert 'malicious example' in body['messages'][1]['content']
-        return httpx.Response(status,json={'choices':[{'message':{'content':'{"action":"rollback_release","revision":0}'}}]})
+        return httpx.Response(status,json={'choices':[{'message':{'content':'{"action":"rollback_release"}'}}]})
     s=Sandbox(tmp_path/'db','bad_release')
     try:
         with OrderService(s) as api:
