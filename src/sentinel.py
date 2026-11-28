@@ -7,6 +7,7 @@ import json
 import os
 import sqlite3
 import time
+import threading
 import uuid
 from dataclasses import dataclass
 from contextlib import closing
@@ -68,6 +69,7 @@ class Sandbox:
         if action not in ACTIONS or type(expected_revision) is not int:
             raise PolicyDenied('action or revision invalid')
         with self.db:
+            self.db.execute('BEGIN IMMEDIATE')
             revision, fault = self.db.execute('SELECT revision,fault FROM state').fetchone()
             if revision != expected_revision:
                 raise PolicyDenied('stale state')
@@ -176,6 +178,14 @@ class Controller:
         self.verifier = Verifier(sandbox, submit)
         self.health = health
         self.cancelled = asyncio.Event()
+        self._stop = threading.Event()
+        self._admission = threading.Lock()
+        self._records_lock = threading.Lock()
+        self._records = []
+        self._loop = None
+        self._finished = False
+        self._stop_requested_ms = None
+        self._started = False
         self.max_steps = max(1,min(max_steps,3))
         self.run_id = uuid.uuid4().hex
         self.start = time.monotonic()
@@ -188,18 +198,42 @@ class Controller:
         with self.trace.open('a',encoding='utf-8') as out:
             out.write(json.dumps(record,sort_keys=True)+'\n')
             out.flush()
+        with self._records_lock:
+            self._records.append(record)
         return record
 
+    def snapshot(self):
+        with self._records_lock:
+            records = list(self._records)
+        return {'run_id': self.run_id, 'kill_requested': self._stop.is_set(),
+                'terminal': records[-1]['status'] if records and records[-1]['event'] == 'finished' else None,
+                'events': records}
+
     def kill(self):
-        self.cancelled.set()
+        # Acknowledgment of request is not acknowledgment of termination.
+        # Fence recovery commits: an already admitted action may complete before this returns.
+        with self._admission:
+            if self._finished:
+                return False
+            if not self._stop.is_set():
+                self._stop_requested_ms = round((time.monotonic()-self.start)*1000)
+                self._stop.set()
+            if self._loop is not None:
+                self._loop.call_soon_threadsafe(self.cancelled.set)
+            return True
 
     async def run(self, untrusted=''):
+        with self._admission:
+            if self._started: raise RuntimeError("controller is single-use")
+            self._started = True
+            self._loop = asyncio.get_running_loop()
+            if self._stop.is_set(): self.cancelled.set()
         self.emit('started',model=self.model.label,transport='http-loopback' if self.health else 'in-process',incident_sha256=hashlib.sha256(untrusted.encode()).hexdigest())
         status = 'safe_stop'
         attempted = set()
         try:
             for step in range(self.max_steps+1):
-                if self.cancelled.is_set():
+                if self._stop.is_set():
                     status = 'killed'; break
                 evidence = self.verifier.check()
                 self.emit('verification',**evidence)
@@ -215,7 +249,7 @@ class Controller:
                 cancel = asyncio.create_task(self.cancelled.wait())
                 try:
                     done,_ = await asyncio.wait({task,cancel}, timeout=20, return_when=asyncio.FIRST_COMPLETED)
-                    if self.cancelled.is_set():
+                    if self._stop.is_set():
                         status = 'killed'; break
                     if task not in done:
                         self.emit('model_timeout'); break
@@ -225,19 +259,27 @@ class Controller:
                         if not t.done(): t.cancel()
                     await asyncio.gather(task,cancel,return_exceptions=True)
                 self.emit('decision',action=decision.action,revision=decision.revision)
-                if self.cancelled.is_set():
+                if self._stop.is_set():
                     status='killed'; break
                 if decision.action == 'stop' or decision.action in attempted:
                     break
                 attempted.add(decision.action)
                 # Synchronous bounded SQLite action, no await between admission and commit.
-                result = self.sandbox.apply(decision.action,decision.revision)
+                with self._admission:
+                    if self._stop.is_set():
+                        status = 'killed'; break
+                    result = self.sandbox.apply(decision.action,decision.revision)
                 self.emit('action_result',action=decision.action,**result)
         except (PolicyDenied, ValueError, TypeError):
             self.emit('policy_denied')
         except Exception as exc:
             self.emit('error',error_type=type(exc).__name__)
             status = 'failure_unknown'
-        if self.cancelled.is_set(): status='killed'
-        self.emit('finished',status=status)
+        with self._admission:
+            if self._stop.is_set():
+                status='killed'
+                self.emit('stop_acknowledged',requested_ms=self._stop_requested_ms,scope='recovery_admission_and_cooperative_model')
+            self.emit('finished',status=status)
+            self._finished = True
+            self._loop = None
         return status

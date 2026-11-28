@@ -1,6 +1,9 @@
 import argparse
 import asyncio
 import tempfile
+import time
+from contextlib import nullcontext
+from .monitor import Monitor
 from pathlib import Path
 from .http_service import OrderService
 from .sentinel import Sandbox, Controller, FixtureModel, GroqModel, FAULTS
@@ -10,6 +13,9 @@ p.add_argument('--fault',choices=sorted(FAULTS),default='bad_release')
 p.add_argument('--provider',choices=['fixture','groq'],required=True)
 p.add_argument('--trace',type=Path,required=True)
 p.add_argument('--incident',type=Path)
+p.add_argument('--monitor',action='store_true',help='Start a local live monitor')
+p.add_argument('--monitor-port',type=int,default=0)
+p.add_argument('--monitor-hold',type=int,default=30,help='Seconds to retain monitor after completion (0–300)')
 a=p.parse_args()
 if a.trace.exists(): p.error('trace must be a new file')
 a.trace.parent.mkdir(parents=True,exist_ok=True)
@@ -18,5 +24,8 @@ with tempfile.TemporaryDirectory(prefix='rollback-sentinel-') as d:
     try:
         with OrderService(s) as service:
             c=Controller(s,FixtureModel() if a.provider=='fixture' else GroqModel(),a.trace,submit=service.submit,health=service.health)
-            print(asyncio.run(c.run(a.incident.read_text(encoding='utf-8')[:4000] if a.incident else '')))
+            with (Monitor(c,a.monitor_port) if a.monitor else nullcontext()) as monitor:
+                if monitor: print('Monitor:',monitor.url,flush=True)
+                print(asyncio.run(c.run(a.incident.read_text(encoding='utf-8')[:4000] if a.incident else '')),flush=True)
+                if monitor: time.sleep(max(0,min(a.monitor_hold,300)))
     finally: s.close()

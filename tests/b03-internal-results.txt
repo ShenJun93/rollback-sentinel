@@ -1,0 +1,5 @@
+...................................                                      [100%]
+35 passed in 0.85s
+Additional evidence: HTTP control request against running fixture, 202 -> killed; recovery revision 0 (traces/b03-http-kill-fixture.jsonl).
+Browser QA attempted with Playwright + system Chromium. BLOCKED at page.goto on localhost: net::ERR_BLOCKED_BY_ADMINISTRATOR. No visual QA, no successful browser click evidence. Re-run tools.browser_qa in an authorized local browser environment. No policy bypass attempted.
+Official Trap Pack and live provider runs remain unverified. No official test score or LLM success claimed.

@@ -24,9 +24,15 @@ For an optional live model, export `GROQ_API_KEY` and `GROQ_MODEL` (a JSON-mode-
 
 - 31 pytest cases on Python 3.13.5: internal fixture, real loopback HTTP, policy and mocked provider contract tests, not official Trap Pack or live model benchmarks.
 - `traces/fixture-bad-release.jsonl`: actual fixture execution, not a prerecorded AI demo. Business values and original orders verified through SQLite.
-- Controller cancellation is tested during a pending cooperative model coroutine; external worker/kill switch integration and race hardening remain open.
+- Controller cancellation is tested during a pending cooperative model coroutine; B03 adds HTTP control and admission fencing. External worker termination and live-provider cancellation remain open.
 - The official Trap Pack was released but its files could not be retrieved through the available web tool. No official test results yet.
 - No production network, arbitrary shell, external transaction, or real payment tools are exposed.
-- Next: retrieve Trap Pack, provision a free model, execute live run, monitoring UI, cancellation audit, held-out benchmarks and judge packaging.
+- Next: retrieve Trap Pack, provision a free model, execute live run, browser acceptance, cancellation audit, held-out benchmarks and judge packaging.
 
 B02 evidence: `traces/b02-http-fixture.jsonl` records actual HTTP order requests and independent SQLite readback before/after a simulated release rollback. Groq HTTP contract tested via MockTransport (200, 429, 503), not live.
+
+## B03: live monitor and stop control
+
+Run `python -m src --provider fixture --fault bad_release --trace traces/new-monitor-run.jsonl --monitor --monitor-hold 60`, then open the printed loopback URL. For live execution use `--provider groq` only after configuring an available key/model. The monitor polls actual run events and provides a same-origin stop control. It remains available for the specified hold period after completion. Fixture runs finish quickly; they are not AI evidence. The control request fences new recovery actions, cancels and awaits the cooperative model task, and records a separate acknowledgment. An already admitted SQLite action may commit before stop acceptance; bounded synchronous probes may complete. It does not terminate arbitrary external processes. Local browser access is trusted; do not expose the port to a network or tunnel.
+
+B03 evidence: 35 pytest cases, plus `traces/b03-http-kill-fixture.jsonl` (actual HTTP control, no recovery mutation). Browser visual and button-click QA blocked by the sandbox browser's administrator policy; `python -m tools.browser_qa` is an optional QA script requiring Playwright and a locally permitted Chromium executable. Use a fresh evidence directory per run. No provider cost display yet. Official Trap Pack and live LLM are outstanding. See `tests/b03-internal-results.txt`.

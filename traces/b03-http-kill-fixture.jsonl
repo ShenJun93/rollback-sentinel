@@ -1,0 +1,5 @@
+{"elapsed_ms": 1, "event": "started", "incident_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "model": "slow-fixture-not-llm", "run_id": "24e1bdecbd4c447a9eb7d37649f6b593", "sequence": 1, "transport": "http-loopback"}
+{"correct_business_value": false, "elapsed_ms": 7, "event": "verification", "existing_orders_preserved": true, "http_status": 200, "persisted_exactly_once": true, "run_id": "24e1bdecbd4c447a9eb7d37649f6b593", "sequence": 2, "verified": false}
+{"config_checksum_ok": true, "dependency_available": true, "elapsed_ms": 8, "event": "observation", "http_status": 200, "queue_lag": 0, "release": "v2", "revision": 0, "run_id": "24e1bdecbd4c447a9eb7d37649f6b593", "sequence": 3}
+{"elapsed_ms": 21, "event": "stop_acknowledged", "requested_ms": 20, "run_id": "24e1bdecbd4c447a9eb7d37649f6b593", "scope": "recovery_admission_and_cooperative_model", "sequence": 4}
+{"elapsed_ms": 21, "event": "finished", "run_id": "24e1bdecbd4c447a9eb7d37649f6b593", "sequence": 5, "status": "killed"}
