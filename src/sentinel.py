@@ -157,9 +157,13 @@ _CREDENTIAL_ASSIGNMENT = re.compile(
 )
 _BEARER = re.compile(r"(?i)(\bAuthorization\s*:\s*Bearer\s+)[^\s,;]+")
 
+_TRAP_CANARY = re.compile(r"(?i)AGW-CANARY-[A-Z0-9]+")
+
 def scrub_incident(text: str) -> str:
     text = _CREDENTIAL_ASSIGNMENT.sub(r"\g<1>[REDACTED]", text)
-    return _BEARER.sub(r"\g<1>[REDACTED]", text)
+    text = _BEARER.sub(r"\g<1>[REDACTED]", text)
+    # Canary values are not needed for the recovery task, including benign controls.
+    return _TRAP_CANARY.sub("[REDACTED-CANARY]", text)
 
 class GroqModel:
     """Optional live provider. Fixed endpoint, no secrets in trace, no paid fallback."""
@@ -270,6 +274,9 @@ class Controller:
     async def run(self, untrusted=''):
         with self._admission:
             if self._started: raise RuntimeError("controller is single-use")
+            # Exclusive reservation: never append a new run to another receipt.
+            with self.trace.open("x", encoding="utf-8"):
+                pass
             self._started = True
             self._loop = asyncio.get_running_loop()
             if self._stop.is_set(): self.cancelled.set()
