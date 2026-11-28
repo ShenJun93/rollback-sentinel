@@ -10,6 +10,7 @@ Python 3.11+ (Windows tested on 3.13.15).
 
 ```sh
 python -m pip install -r requirements.txt
+python -m tools.verify_evidence
 python -m pytest -q
 python -m src --backend process --provider fixture --fault bad_release --terminal --monitor --trace traces/new-demo.jsonl
 ```
