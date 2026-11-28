@@ -1,3 +1,4 @@
 * text=auto eol=lf
 tests/trap-pack/inputs/** -text
 evidence/main-pc/** -text
+evidence/b16-*/** -text
