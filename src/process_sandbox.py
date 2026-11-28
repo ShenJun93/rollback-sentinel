@@ -54,7 +54,12 @@ class ProcessSandbox:
         # The worker receives no provider credentials or model-supplied arguments.
         env={k:v for k,v in os.environ.items() if k.upper() in {'SYSTEMROOT','WINDIR','PATH','TEMP','TMP','HOME','USERPROFILE'}}
         env['SENTINEL_WORKER_TOKEN']=self.token
-        cmd=[sys.executable,'-m','src.process_worker',str(self.root)]
+        # Windows venv python.exe is a redirector: its Popen PID can differ
+        # from the actual Python worker. The worker needs only the stdlib.
+        # Start the base interpreter directly without site packages, retaining
+        # strict Popen/readiness/HTTP PID identity checks.
+        interpreter = getattr(sys, '_base_executable', sys.executable)
+        cmd=[interpreter,'-S','-m','src.process_worker',str(self.root)]
         if self.stalled: cmd.append('--stalled')
         self.process=subprocess.Popen(cmd,cwd=Path(__file__).resolve().parent.parent,env=env,
                                       stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
