@@ -174,10 +174,11 @@ class GroqModel:
             return r.json()['choices'][0]['message']['content']
 
 class Controller:
-    def __init__(self, sandbox: Sandbox, model: Model, trace: Path, max_steps=3, submit=None, health=None):
+    def __init__(self, sandbox: Sandbox, model: Model, trace: Path, max_steps=3, submit=None, health=None, event_sink=None):
         self.sandbox, self.model, self.trace = sandbox, model, trace
         self.verifier = Verifier(sandbox, submit)
         self.health = health
+        self.event_sink = event_sink
         self.cancelled = asyncio.Event()
         self._stop = threading.Event()
         self._admission = threading.Lock()
@@ -201,6 +202,12 @@ class Controller:
             out.flush()
         with self._records_lock:
             self._records.append(record)
+        if self.event_sink is not None:
+            try:
+                self.event_sink(record.copy())
+            except (OSError, ValueError):
+                # A closed terminal must not change the recovery outcome.
+                self.event_sink = None
         return record
 
     def snapshot(self):
@@ -247,6 +254,7 @@ class Controller:
                 if self.health:
                     observation['http_status'] = self.health()
                 self.emit('observation',**observation)
+                self.emit("model_pending",step=step + 1)
                 task = asyncio.create_task(self.model.decide(observation,untrusted))
                 cancel = asyncio.create_task(self.cancelled.wait())
                 try:

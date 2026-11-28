@@ -30,7 +30,7 @@ def test_monitor_external_stop_pending_model(tmp_path):
                 task=asyncio.create_task(c.run())
                 await ready.wait()
                 before=(await asyncio.to_thread(httpx.get,m.url+'/api/status',trust_env=False)).json()
-                assert before['terminal'] is None and before['events'][-1]['event']=='observation'
+                assert before['terminal'] is None and before['events'][-1]['event']=='model_pending'
                 r=await asyncio.to_thread(httpx.post,m.url+'/api/kill',headers=h,trust_env=False)
                 assert r.status_code==202
                 assert await asyncio.wait_for(task,2)=='killed'
