@@ -62,7 +62,13 @@ class ProcessSandbox:
         while time.monotonic()<deadline:
             if self.process.poll() is not None: raise RuntimeError('worker exited during startup')
             if ready.is_file():
-                info=json.loads(ready.read_text(encoding='ascii'))
+                try:
+                    info=json.loads(ready.read_text(encoding='ascii'))
+                except (PermissionError, FileNotFoundError):
+                    # Windows may briefly hold the just-renamed readiness file.
+                    # Keep the original deadline; never accept an unverified PID.
+                    time.sleep(0.025)
+                    continue
                 if info['pid']!=self.process.pid or not 0<info['port']<65536: raise RuntimeError('invalid readiness')
                 self.url='http://127.0.0.1:'+str(info['port'])
                 if self._worker_health()['pid']!=self.process.pid: raise RuntimeError('worker identity mismatch')

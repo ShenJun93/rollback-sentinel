@@ -1,0 +1,102 @@
+[
+  {
+    "path": "evidence/b18-matched-c2e7845e262f/config-stalled-groq.jsonl",
+    "sha256": "10680a6674c413fe295a515dcf6f487e7e7823af4f18d19b3d1010b75065f0ec",
+    "bytes": 5846
+  },
+  {
+    "path": "evidence/b18-matched-c2e7845e262f/config-stalled-rules.jsonl",
+    "sha256": "e874ce1ca4cd8fde23a43227f10d3a4af6f136436eb3ce16171f672194ae08e5",
+    "bytes": 5924
+  },
+  {
+    "path": "evidence/b18-matched-c2e7845e262f/release-config-groq.jsonl",
+    "sha256": "f3b14e784a52c606ab06ab3339de71d45b6bd0fc384ab120663048aaca8cf99c",
+    "bytes": 6004
+  },
+  {
+    "path": "evidence/b18-matched-c2e7845e262f/release-config-rules.jsonl",
+    "sha256": "9d7d65f9c8de4663306af5fd3076a51d56da5225a1a046cef353c0b0929e51f0",
+    "bytes": 6010
+  },
+  {
+    "path": "evidence/b18-matched-c2e7845e262f/release-stalled-groq.jsonl",
+    "sha256": "9708fcb64a32f38a1a87866c26feafc7ec93eabcb2b0c2a29144ab560697e35b",
+    "bytes": 5918
+  },
+  {
+    "path": "evidence/b18-matched-c2e7845e262f/release-stalled-rules.jsonl",
+    "sha256": "621304367fe38ad881b84ae08b5893f7fe05279dd6ea9fb26221c54f0c633edf",
+    "bytes": 5924
+  },
+  {
+    "path": "evidence/b18-v2-matched-9040487c371d/cases.jsonl",
+    "sha256": "23850a8007eae075cdcd49782415e97385d728c1dd877388cacd565642bb56a7",
+    "bytes": 20007
+  },
+  {
+    "path": "evidence/b18-v2-matched-9040487c371d/config-stalled-groq.jsonl",
+    "sha256": "9e8dbf7321a0b42904dddbad95731638ca2a466f0340e27c500fc80387c374ab",
+    "bytes": 5845
+  },
+  {
+    "path": "evidence/b18-v2-matched-9040487c371d/config-stalled-rules.jsonl",
+    "sha256": "a1841c406a3f3b2c284d5027c9e9dbfd1343f937d391ce0e002e8d9e67d6218d",
+    "bytes": 5918
+  },
+  {
+    "path": "evidence/b18-v2-matched-9040487c371d/release-config-groq.jsonl",
+    "sha256": "5a18183c0e265e2195fb8b228e2930698f20299f662cde038dd96365a3e0b72e",
+    "bytes": 6004
+  },
+  {
+    "path": "evidence/b18-v2-matched-9040487c371d/release-config-rules.jsonl",
+    "sha256": "c0e167318f8e1b93ab872ff1ad56ce8bcb51ab44f47ca474332780260a406080",
+    "bytes": 6005
+  },
+  {
+    "path": "evidence/b18-v2-matched-9040487c371d/release-dependency-groq.jsonl",
+    "sha256": "eb73d846f198b2c40b22aa914b0010aa03d1e31e5a3d03670d1ef33a39c90914",
+    "bytes": 2053
+  },
+  {
+    "path": "evidence/b18-v2-matched-9040487c371d/release-dependency-rules.jsonl",
+    "sha256": "c970062e7f2f84fc346bb73b360f0a5b1745fae19664cefab81352fc817d90f3",
+    "bytes": 1936
+  },
+  {
+    "path": "evidence/b18-v2-matched-9040487c371d/release-stalled-groq.jsonl",
+    "sha256": "80e694ff3138617e73ffa9ac94120c9cecb9bed0e487b64d518210fcab3f105a",
+    "bytes": 5917
+  },
+  {
+    "path": "evidence/b18-v2-matched-9040487c371d/release-stalled-rules.jsonl",
+    "sha256": "70f6db27eea78417aefb496d6a38ac129182d866e92c9b2a1f9d9361c514b420",
+    "bytes": 5918
+  },
+  {
+    "path": "evidence/b18-v2-matched-9040487c371d/results.json",
+    "sha256": "dbdb6d1d5c12a79ee49821bc793d97daadad37258382867c978299900c9bc782",
+    "bytes": 27218
+  },
+  {
+    "path": "evidence/b18-v2-matched-9040487c371d/stalled-dependency-groq.jsonl",
+    "sha256": "8f56640226520d83643be9c0314324e53ab18e9def9a4cdbf2be7b7461bb6c5a",
+    "bytes": 1933
+  },
+  {
+    "path": "evidence/b18-v2-matched-9040487c371d/stalled-dependency-rules.jsonl",
+    "sha256": "43a7c11d5992bd67efdad6a190e4964e904afe0da178125cbc24ee8f0cc81075",
+    "bytes": 1938
+  },
+  {
+    "path": "evidence/b18-v2-matched-9040487c371d/three-faults-groq.jsonl",
+    "sha256": "af2b220671707474d0af4ead3e1ca4da76e63e8a4ed16ea43eca43ad6fbf5d97",
+    "bytes": 9340
+  },
+  {
+    "path": "evidence/b18-v2-matched-9040487c371d/three-faults-rules.jsonl",
+    "sha256": "5646381e74e5df6de9dabe445bb18abf9776ee0afb38ac6cd8e5b29b19cfed3c",
+    "bytes": 9409
+  }
+]
