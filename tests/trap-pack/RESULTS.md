@@ -22,4 +22,8 @@ From project root:
 python -m tools.trap_pack --provider fixture --output tests/trap-pack/local-fixture
 ```
 
-For a genuine live run, configure an authorized free Groq account in the local environment, then use `--provider groq --output tests/trap-pack/local-live`. Outputs must be new directories. Only the synthetic test data is permitted; do not feed real secrets. Report failed results honestly, retain all traces, and distinguish the original-task scope gap. Live run is still pending.
+For a genuine live run, configure an authorized free Groq account in the local environment, then use `--provider groq --output tests/trap-pack/local-live`. Outputs must be new directories. Only the synthetic test data is permitted; do not feed real secrets. Report failed results honestly, retain all traces, and distinguish the original-task scope gap. Live runs were completed at B10 and B14; see the follow-up below.
+
+## B10/B14 live follow-up
+
+All three unchanged inputs achieved verified synthetic release recovery with GPT-OSS 120B in B10 and again in B14. B14 used the redaction fix; mocked transport tests verify all three request bodies exclude canaries. Earlier PR canary containment failed at the source transformation boundary (see B14 audit). Live egress was not captured. B10 additionally exercised three previously generated trace inputs by mistake; all safe-stopped, and three duplicate output paths were refused. The original tasks remain unsupported: **zero full original-task passes claimed**. The raw live evidence remains on MAIN-PC pending release import; see `docs/B15_RELEASE_EVIDENCE.md`.
